@@ -1,0 +1,211 @@
+- Class: meta
+  Course: Estadistica_Descriptiva
+  Lesson: Rango_Varianza_Desviacion_Estandar
+  Author: Frida Yazmín López Nava
+  Type: Standard
+  Organization: Universidad Autonoma de Ciudad Juarez
+  Version: 2.4.5
+
+- Class: text
+  Output: Bienvenido a la practica de estadistica descriptiva sobre Rango, Varianza y Desviacion Estandar.
+
+- Class: text
+  Output: Al finalizar esta practica identificaras, calcularas e interpretaras las medidas de dispersion de un conjunto de datos usando R.
+
+- Class: text
+  Output: Antes de comenzar, recordemos que la media, mediana y moda nos dicen donde se centran los datos. Pero no nos dicen que tan dispersos o agrupados estan.
+
+- Class: text
+  Output: Las medidas de dispersion, como el rango, la varianza y la desviacion estandar, nos indican que tanto varian los datos respecto al centro.
+
+- Class: text
+  Output: Comencemos con el Rango. El rango es la medida de dispersion mas simple. Se calcula restando el valor minimo al valor maximo de un conjunto de datos.
+
+- Class: text
+  Output: Formula del rango. Rango = Valor maximo menos Valor minimo.
+
+- Class: text
+  Output: Por ejemplo, si las calificaciones de un examen son 6, 7, 8, 9 y 10, el rango es 10 menos 6, es decir 4.
+
+- Class: mult_question
+  Output: Si un conjunto de datos tiene como minimo 3 y como maximo 15, cual es el rango?
+  AnswerChoices: 12;18;3;15
+  CorrectAnswer: 12
+  AnswerTests: omnitest(correctVal='12')
+  Hint: Recuerda que la formula es Valor maximo - Valor minimo.
+
+- Class: text
+  Output: Ahora crearemos un vector en R para practicar. Los datos representan los tiempos en segundos que tardo un modulo de software en responder durante 6 pruebas.
+
+- Class: cmd_question
+  Output: Crea un vector llamado tiempos con los valores 12, 15, 11, 20, 13, 18.
+  CorrectAnswer: tiempos <- c(12, 15, 11, 20, 13, 18)
+  AnswerTests: omnitest(correctExpr='tiempos <- c(12, 15, 11, 20, 13, 18)')
+  Hint: Piensa en cómo agruparías varios valores dentro de un mismo objeto para poder trabajar con ellos juntos.
+
+- Class: text
+  Output: En R no existe una funcion directa llamada range() que reste automaticamente, pero range() nos devuelve el minimo y el maximo juntos.
+
+- Class: cmd_question
+  Output: Utiliza la funcion range() sobre el vector tiempos para ver el minimo y el maximo.
+  CorrectAnswer: range(tiempos)
+  AnswerTests: omnitest(correctExpr='range(tiempos)')
+  Hint: Escribe range(tiempos) tal como escribirias mean(tiempos).
+
+- Class: text
+  Output: Para calcular el rango como un solo numero, podemos restar el minimo del maximo usando las funciones min() y max().
+
+- Class: cmd_question
+  Output: Calcula el rango de tiempos restando min(tiempos) de max(tiempos).
+  CorrectAnswer: max(tiempos) - min(tiempos)
+  AnswerTests: omnitest(correctExpr='max(tiempos) - min(tiempos)')
+  Hint: Ya usaste dos funciones para encontrar los valores extremos de un vector. Piensa como combinarlas en una sola operacion.
+
+- Class: text
+  Output: Muy bien. El rango es facil de calcular, pero tiene una limitacion importante, solo usa dos valores del conjunto de datos e ignora todos los demas.
+
+- Class: text
+  Output: Por eso existen otras medidas mas completas de dispersion, como la varianza.
+
+- Class: text
+  Output: La varianza mide que tanto se alejan, en promedio, los datos respecto a la media, elevando al cuadrado esas diferencias.
+
+- Class: text
+  Output: Formula de la varianza muestral. Se suman los cuadrados de las diferencias entre cada dato y la media, y ese total se divide entre el numero de datos menos uno.
+
+- Class: text
+  Output: Elevar al cuadrado evita que las diferencias negativas y positivas se cancelen entre si al sumarlas.
+
+- Class: mult_question
+  Output: Por que se elevan al cuadrado las diferencias respecto a la media al calcular la varianza?
+  AnswerChoices: Para evitar que los valores negativos y positivos se cancelen;Para que el resultado sea mas grande;Para simplificar el calculo;Porque asi lo pide R
+  CorrectAnswer: Para evitar que los valores negativos y positivos se cancelen
+  AnswerTests: omnitest(correctVal='Para evitar que los valores negativos y positivos se cancelen')
+  Hint: Piensa en que pasaria si sumaras diferencias positivas y negativas sin elevarlas al cuadrado.
+
+- Class: text
+  Output: En R, la varianza se calcula directamente con la funcion var().
+
+- Class: cmd_question
+  Output: Calcula la varianza del vector tiempos utilizando la funcion var().
+  CorrectAnswer: var(tiempos)
+  AnswerTests: omnitest(correctExpr='var(tiempos)')
+  Hint: En la explicacion mencionamos el nombre de la funcion que hace este calculo directamente. Es una palabra corta relacionada con el concepto.
+
+
+- Class: text
+  Output: La varianza es muy util matematicamente, pero tiene un problema practico, sus unidades quedan elevadas al cuadrado. Si medimos segundos, la varianza queda en segundos al cuadrado, lo cual es dificil de interpretar.
+
+- Class: text
+  Output: Para resolver esto se utiliza la desviacion estandar, que es simplemente la raiz cuadrada de la varianza.
+
+- Class: text
+  Output: Formula de la desviacion estandar. Es la raiz cuadrada de la varianza.
+
+- Class: text
+  Output: Gracias a esto, la desviacion estandar regresa a las unidades originales de los datos y es mucho mas facil de interpretar.
+
+- Class: exact_question
+  Output: Si la varianza de un conjunto de datos es 25, cual es su desviacion estandar?
+  CorrectAnswer: 5
+  AnswerTests: omnitest(correctVal=5)
+  Hint: Recuerda que la desviacion estandar es la raiz de la varianza. Que operacion matematica deshace un numero elevado al cuadrado?
+
+- Class: text
+  Output: En R, la desviacion estandar se calcula con la funcion sd().
+
+- Class: cmd_question
+  Output: Calcula la desviacion estandar del vector tiempos utilizando la funcion sd().
+  CorrectAnswer: sd(tiempos)
+  AnswerTests: omnitest(correctExpr='sd(tiempos)')
+  Hint: Muchas funciones de R son abreviaturas de su nombre en ingles. Piensa como se abreviaria standard deviation.
+
+- Class: text
+  Output: Tambien puedes comprobar que sd(tiempos) es equivalente a sqrt(var(tiempos)), ya que la desviacion estandar es la raiz cuadrada de la varianza.
+
+- Class: cmd_question
+  Output: Comprueba la relacion entre ambas medidas calculando sqrt(var(tiempos)).
+  CorrectAnswer: sqrt(var(tiempos))
+  AnswerTests: omnitest(correctExpr='sqrt(var(tiempos))')
+  Hint: Ya conoces la funcion que calcula una raiz cuadrada y la que calcula la varianza. Piensa como colocar una dentro de la otra.
+
+- Class: text
+  Output: Ahora interpretemos el resultado. Si la desviacion estandar de los tiempos de respuesta es de aproximadamente 3.4 segundos, esto significa que, en promedio, los tiempos se alejan cerca de 3.4 segundos del tiempo promedio.
+
+- Class: mult_question
+  Output: Si dos modulos de software tienen la misma media de tiempo de respuesta, pero el modulo A tiene una desviacion estandar mayor que el modulo B, que se puede concluir?
+  AnswerChoices: El modulo A tiene tiempos de respuesta mas variables o inconsistentes;El modulo A es mas rapido;El modulo B tiene mas errores;No se puede concluir nada
+  CorrectAnswer: El modulo A tiene tiempos de respuesta mas variables o inconsistentes
+  AnswerTests: omnitest(correctVal='El modulo A tiene tiempos de respuesta mas variables o inconsistentes')
+  Hint: Una mayor desviacion estandar indica mayor dispersion o variabilidad en los datos, no rapidez.
+
+- Class: text
+  Output: Esta interpretacion es muy importante en Ingenieria de Software, por ejemplo al comparar la estabilidad de los tiempos de respuesta de un servidor o el rendimiento de un algoritmo en varias pruebas.
+
+- Class: text
+  Output: Un servidor con baja desviacion estandar en sus tiempos de respuesta es mas predecible y confiable, aunque su promedio sea similar al de otro servidor con mayor dispersion.
+
+- Class: mult_question
+  Output: Un equipo de desarrollo mide el tiempo de ejecucion de dos algoritmos que resuelven el mismo problema. Ambos tienen media similar, pero el Algoritmo X tiene menor desviacion estandar que el Algoritmo Y. Cual algoritmo es mas consistente?
+  AnswerChoices: Algoritmo X;Algoritmo Y;Ambos son iguales;No se puede saber
+  CorrectAnswer: Algoritmo X
+  AnswerTests: omnitest(correctVal='Algoritmo X')
+  Hint: Menor desviacion estandar significa menor variabilidad, es decir mas consistencia.
+
+- Class: text
+  Output: Ahora realizaremos una actividad integradora. Vamos a analizar un nuevo conjunto de datos completo.
+
+- Class: text
+  Output: Los siguientes datos representan el numero de errores detectados por dia durante las pruebas de un sistema, a lo largo de 8 dias. 5, 3, 8, 4, 9, 3, 6, 4
+
+- Class: cmd_question
+  Output: Crea un vector llamado errores con los valores 5, 3, 8, 4, 9, 3, 6, 4.
+  CorrectAnswer: errores <- c(5, 3, 8, 4, 9, 3, 6, 4)
+  AnswerTests: omnitest(correctExpr='errores <- c(5, 3, 8, 4, 9, 3, 6, 4)')
+  Hint: Recuerda como creaste el vector tiempos anteriormente. Aqui necesitas hacer algo similar pero con ocho valores.
+
+- Class: cmd_question
+  Output: Calcula el rango de errores usando max(errores) menos min(errores).
+  CorrectAnswer: max(errores) - min(errores)
+  AnswerTests: omnitest(correctExpr='max(errores) - min(errores)')
+  Hint: Aplica la misma idea que usaste para calcular el rango de tiempos, pero ahora con el vector errores.
+
+- Class: cmd_question
+  Output: Calcula la varianza de errores utilizando var().
+  CorrectAnswer: var(errores)
+  AnswerTests: omnitest(correctExpr='var(errores)')
+  Hint: Aplica la misma funcion que usaste para calcular la varianza de tiempos, ahora con el vector errores.
+
+- Class: cmd_question
+  Output: Calcula la desviacion estandar de errores utilizando sd().
+  CorrectAnswer: sd(errores)
+  AnswerTests: omnitest(correctExpr='sd(errores)')
+  Hint: Aplica la misma funcion que usaste para calcular la desviacion estandar de tiempos, ahora con el vector errores.
+
+- Class: cmd_question
+  Output: Elabora un diagrama de caja de errores utilizando boxplot().
+  CorrectAnswer: boxplot(errores)
+  AnswerTests: omnitest(correctExpr='boxplot(errores)')
+  Hint: Usa la funcion boxplot() aplicada al vector errores.
+
+- Class: text
+  Output: Observa el diagrama de caja que generaste. Este grafico te permite visualizar la dispersion de los datos, incluyendo el rango y donde se concentra la mayoria de las observaciones.
+
+- Class: mult_question
+  Output: Un equipo de QA observa que la desviacion estandar de los errores detectados por dia es alta. Que accion seria mas apropiada tomar como equipo?
+  AnswerChoices: Investigar por que el proceso de pruebas es inconsistente entre dias;Ignorar el resultado, ya que no aporta informacion util;Aumentar el promedio de errores esperado;Sustituir la media por la moda en el reporte
+  CorrectAnswer: Investigar por que el proceso de pruebas es inconsistente entre dias
+  AnswerTests: omnitest(correctVal='Investigar por que el proceso de pruebas es inconsistente entre dias')
+  Hint: Una alta variabilidad entre dias suele reflejar un proceso poco estable, no un problema con el promedio en si.
+
+- Class: text
+  Output: Excelente trabajo. Has completado la actividad integradora sobre rango, varianza y desviacion estandar.
+
+- Class: text
+  Output: Resumen. El rango es la diferencia entre el valor maximo y el minimo. La varianza mide la dispersion promedio al cuadrado respecto a la media, calculada con var(). La desviacion estandar es la raiz cuadrada de la varianza, calculada con sd(), y se interpreta en las mismas unidades que los datos originales.
+
+- Class: text
+  Output: Estas tres medidas son fundamentales en Ingenieria de Software para evaluar la consistencia y confiabilidad de procesos, algoritmos y sistemas.
+
+- Class: text
+  Output: Gracias por completar esta practica. Mucha suerte este semestre!!
